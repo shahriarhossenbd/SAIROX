@@ -1,4 +1,4 @@
-   <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -120,7 +120,7 @@ function renderCart(){
  const ids=Object.keys(cart),n=ids.reduce((s,i)=>s+cart[i],0);
  $("cnt").textContent=bn(n);
  const total=ids.reduce((s,i)=>s+cart[i]*PRODUCTS.find(p=>p.id==i).price,0);
- if(done){$("body").innerHTML=`<div class="msg"><h2>Order received</h2><p style="color:var(--mute);margin-top:8px">We will call you shortly to confirm.</p></div>`;return}
+ if(done){$("body").innerHTML=`<div class="msg"><h2>Order received</h2><p style="color:var(--mute);margin-top:8px">WhatsApp has opened with your order. Tap Send there to complete it.</p></div>`;return}
  if(!ids.length){$("body").innerHTML=`<div class="msg" style="color:var(--mute)">Your cart is empty. Add something you like.</div>`;return}
  $("body").innerHTML=`<div class="items">${ids.map(i=>{const p=PRODUCTS.find(x=>x.id==i);return `<div class="row">
   <div class="sw" style="background:${p.c}">${p.e}</div>
@@ -145,12 +145,16 @@ document.addEventListener("click",e=>{
   const nm=$("nm").value.trim(),ph=$("ph").value.trim(),ad=$("ad").value.trim();
   if(!nm||!/^01\d{9}$/.test(ph.replace(/[\s-]/g,""))||!ad){alert("Please enter your name, a valid 11-digit mobile number and address");return}
   // এখানে অর্ডার আপনার ইমেইল/হোয়াটসঅ্যাপ/ব্যাকএন্ডে পাঠানোর কোড বসাতে হবে
+  const ids=Object.keys(cart),lines=ids.map(i=>{const p=PRODUCTS.find(x=>x.id==i);return `${cart[i]} x ${p.name} - ${tk(p.price*cart[i])}`}).join("\n"),tot=ids.reduce((s,i)=>s+cart[i]*PRODUCTS.find(x=>x.id==i).price,0);
+  sendOrder(`New order\n${lines}\nTotal: ${tk(tot)}\nPayment: Cash on Delivery\nName: ${nm}\nPhone: ${ph}\nAddress: ${ad}`);
   cart={};done=true;renderCart()}
 });
 $("open").onclick=()=>toggle(true);$("close").onclick=()=>toggle(false);$("shade").onclick=()=>toggle(false);
 $("q").oninput=e=>{term=e.target.value.trim();renderGrid()};
 const SIZES={"Shirts":["M","L","XL","XXL"],"T-Shirts":["M","L","XL","XXL"],"Pants":["30","32","34","36"],"Shoes":["40","41","42","43","44"]};
-const PAYNUM="01XXXXXXXXX"; // নিজের বিকাশ/নগদ নম্বর এখানে বসান
+const WA="8801628195295"; // আপনার হোয়াটসঅ্যাপ নম্বর (০ বাদ দিয়ে 880 সহ)
+function sendOrder(t){window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t),"_blank")}
+const PAYNUM="01628195295"; // নিজের বিকাশ/নগদ নম্বর এখানে বসান
 const PAYS={cod:"Cash on Delivery",bkash:"bKash",nagad:"Nagad"};
 let det=null;
 function payNote(){
@@ -190,7 +194,8 @@ document.addEventListener("click",e=>{
   if(!v("sn")||!/^01\d{9}$/.test(v("sp").replace(/[\s-]/g,""))||!v("sd")||!v("su")||!v("sa")){alert("Please enter your name, a valid 11-digit mobile number, district, upazila and address");return}
   if(det.pay!=="cod"&&!v("tx")){alert("Please enter the transaction ID");return}
   // এখানে অর্ডারের তথ্য (det, নাম, ঠিকানা ইত্যাদি) আপনার ইমেইল/হোয়াটসঅ্যাপ/ব্যাকএন্ডে পাঠানোর কোড বসাতে হবে
-  $("sheet").innerHTML=`<div class="sh"><div class="msg"><h2>Order received</h2><p style="margin-top:8px">${det.p.name}, Size ${det.size}<br>${PAYS[det.pay]} · ${tk(det.p.price)}</p><p style="color:var(--mute);margin-top:8px">We will call you shortly to confirm.</p><button class="buy" id="sx">Continue Shopping</button></div></div>`}
+  sendOrder(`New order\n${det.p.name}\nSize: ${det.size}\nPrice: ${tk(det.p.price)}\nPayment: ${PAYS[det.pay]}${det.pay!=="cod"?" (Txn ID: "+v("tx")+")":""}\nName: ${v("sn")}\nPhone: ${v("sp")}\nDistrict: ${v("sd")}\nUpazila: ${v("su")}\nAddress: ${v("sa")}`);
+  $("sheet").innerHTML=`<div class="sh"><div class="msg"><h2>Order received</h2><p style="margin-top:8px">${det.p.name}, Size ${det.size}<br>${PAYS[det.pay]} · ${tk(det.p.price)}</p><p style="color:var(--mute);margin-top:8px">WhatsApp has opened with your order. Tap Send there to complete it.</p><button class="buy" id="sx">Continue Shopping</button></div></div>`}
 });
 renderCats();renderGrid();renderCart();
 </script>
