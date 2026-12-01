@@ -1,10 +1,10 @@
-<!DOCTYPE html>
-<html lang="bn">
+   <!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>স্টাইল স্টোর</title>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>SAIROX</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fafaf8;--card:#fff;--ink:#1c1c1c;--mute:#6f6f6a;--line:#e6e5df;--acc:#2b3a8f;--accfg:#fff;--sale:#c2410c;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -12,7 +12,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--bg:#141413;--card:#1e1e1c;--ink:#f0efe9;--mute:#9a9992;--line:#2d2d2a;--acc:#8fa0ff;--accfg:#10142e;--sale:#fb923c;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;line-height:1.5}
+body{background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,sans-serif;line-height:1.5}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -71,20 +71,20 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:24px 16px}
 </head>
 <body>
 <header><div class="bar">
-<div class="logo">স্টাইল স্টোর</div>
-<input class="search" id="q" type="search" placeholder="পণ্য খুঁজুন" aria-label="পণ্য খুঁজুন">
-<button class="cartbtn" id="open" aria-label="কার্ট খুলুন">কার্ট<b id="cnt">0</b></button>
+<div class="logo">SAIROX</div>
+<input class="search" id="q" type="search" placeholder="Search products" aria-label="Search products">
+<button class="cartbtn" id="open" aria-label="Open cart">Cart<b id="cnt">0</b></button>
 </div></header>
 <main>
-<section class="hero"><h1>সহজ পোশাক, সাধ্যের দামে</h1><p>সারা দেশে ক্যাশ অন ডেলিভারি</p></section>
+<section class="hero"><h1>Simple style, fair prices</h1><p>Cash on delivery across Bangladesh</p></section>
 <div class="cats" id="cats"></div>
 <div class="grid" id="grid"></div>
 </main>
-<footer>© স্টাইল স্টোর</footer>
+<footer>© SAIROX</footer>
 
 <div class="shade" id="shade"></div>
-<aside class="drawer" id="drawer" aria-label="কার্ট">
-<div class="dh"><span>আপনার কার্ট</span><button id="close" aria-label="বন্ধ করুন">×</button></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+<div class="dh"><span>Your Cart</span><button id="close" aria-label="Close">×</button></div>
 <div id="body" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>
 </aside>
 <div class="sheet" id="sheet" hidden></div>
@@ -92,89 +92,89 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:24px 16px}
 <script>
 // পণ্য যোগ বা বদলাতে এই তালিকা এডিট করুন। ছবি দিতে img: "ছবির লিংক" যোগ করুন।
 const PRODUCTS=[
-{id:1,name:"কটন ফর্মাল শার্ট",cat:"শার্ট",price:1190,old:1490,c:"#cfd8e8",e:"👔"},
-{id:2,name:"অক্সফোর্ড ক্যাজুয়াল শার্ট",cat:"শার্ট",price:1350,c:"#e6dcc9",e:"👔"},
-{id:3,name:"বেসিক রাউন্ড নেক টি-শার্ট",cat:"টি-শার্ট",price:490,old:650,c:"#d9d9d4",e:"👕"},
-{id:4,name:"পোলো টি-শার্ট",cat:"টি-শার্ট",price:690,c:"#c9d9cf",e:"👕"},
-{id:5,name:"স্লিম ফিট চিনো প্যান্ট",cat:"প্যান্ট",price:1490,old:1790,c:"#d8cdb8",e:"👖"},
-{id:6,name:"ডেনিম জিন্স",cat:"প্যান্ট",price:1690,c:"#b9c6dc",e:"👖"},
-{id:7,name:"লেদার ফর্মাল জুতা",cat:"জুতা",price:2490,old:2990,c:"#cdbfb2",e:"👞"},
-{id:8,name:"ক্যাজুয়াল স্নিকার্স",cat:"জুতা",price:1890,c:"#dcdcdc",e:"👟"}];
-const CATS=["সব","শার্ট","টি-শার্ট","প্যান্ট","জুতা"];
-const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+{id:1,name:"Cotton Formal Shirt",cat:"Shirts",price:1190,old:1490,c:"#cfd8e8",e:"👔"},
+{id:2,name:"Oxford Casual Shirt",cat:"Shirts",price:1350,c:"#e6dcc9",e:"👔"},
+{id:3,name:"Basic Round Neck T-Shirt",cat:"T-Shirts",price:490,old:650,c:"#d9d9d4",e:"👕"},
+{id:4,name:"Polo T-Shirt",cat:"T-Shirts",price:690,c:"#c9d9cf",e:"👕"},
+{id:5,name:"Slim Fit Chino Pants",cat:"Pants",price:1490,old:1790,c:"#d8cdb8",e:"👖"},
+{id:6,name:"Denim Jeans",cat:"Pants",price:1690,c:"#b9c6dc",e:"👖"},
+{id:7,name:"Leather Formal Shoes",cat:"Shoes",price:2490,old:2990,c:"#cdbfb2",e:"👞"},
+{id:8,name:"Casual Sneakers",cat:"Shoes",price:1890,c:"#dcdcdc",e:"👟"}];
+const CATS=["All","Shirts","T-Shirts","Pants","Shoes"];
+const bn=n=>String(n);
 const tk=n=>"৳"+bn(n.toLocaleString("en-US"));
-let cat="সব",term="",cart={},open=false,done=false;
+let cat="All",term="",cart={},open=false,done=false;
 const $=id=>document.getElementById(id);
 
 function renderCats(){$("cats").innerHTML=CATS.map(c=>`<button aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("")}
 function renderGrid(){
- const list=PRODUCTS.filter(p=>(cat==="সব"||p.cat===cat)&&p.name.includes(term));
+ const list=PRODUCTS.filter(p=>(cat==="All"||p.cat===cat)&&p.name.toLowerCase().includes(term.toLowerCase()));
  $("grid").innerHTML=list.length?list.map(p=>`<article class="p">
   <div class="img" data-b="${p.id}" style="background-color:${p.c};${p.img?`background-image:url('${p.img}')`:""}">${p.img?"":p.e}</div>
   <div class="info"><div class="name" data-b="${p.id}" style="cursor:pointer">${p.name}</div>
   <div><span class="price">${tk(p.price)}</span>${p.old?`<span class="old">${tk(p.old)}</span>`:""}</div>
-  ${p.old?`<div class="off">${bn(Math.round((1-p.price/p.old)*100))}% ছাড়</div>`:""}
-  <div class="acts"><button class="now" data-b="${p.id}">কিনুন</button><button class="add" data-a="${p.id}">কার্টে যোগ করুন</button></div></div></article>`).join(""):`<div class="empty">কোনো পণ্য পাওয়া যায়নি</div>`;
+  ${p.old?`<div class="off">${bn(Math.round((1-p.price/p.old)*100))}% off</div>`:""}
+  <div class="acts"><button class="now" data-b="${p.id}">Buy Now</button><button class="add" data-a="${p.id}">Add to Cart</button></div></div></article>`).join(""):`<div class="empty">No products found</div>`;
 }
 function renderCart(){
  const ids=Object.keys(cart),n=ids.reduce((s,i)=>s+cart[i],0);
  $("cnt").textContent=bn(n);
  const total=ids.reduce((s,i)=>s+cart[i]*PRODUCTS.find(p=>p.id==i).price,0);
- if(done){$("body").innerHTML=`<div class="msg"><h2>অর্ডার গ্রহণ করা হয়েছে</h2><p style="color:var(--mute);margin-top:8px">আমরা শীঘ্রই ফোনে কনফার্ম করব।</p></div>`;return}
- if(!ids.length){$("body").innerHTML=`<div class="msg" style="color:var(--mute)">কার্ট খালি। পছন্দের পণ্য যোগ করুন।</div>`;return}
+ if(done){$("body").innerHTML=`<div class="msg"><h2>Order received</h2><p style="color:var(--mute);margin-top:8px">We will call you shortly to confirm.</p></div>`;return}
+ if(!ids.length){$("body").innerHTML=`<div class="msg" style="color:var(--mute)">Your cart is empty. Add something you like.</div>`;return}
  $("body").innerHTML=`<div class="items">${ids.map(i=>{const p=PRODUCTS.find(x=>x.id==i);return `<div class="row">
   <div class="sw" style="background:${p.c}">${p.e}</div>
   <div class="t">${p.name}<br><b>${tk(p.price)}</b></div>
-  <div class="qty"><button data-m="${i}" aria-label="কমান">−</button>${bn(cart[i])}<button data-p="${i}" aria-label="বাড়ান">+</button></div></div>`}).join("")}</div>
+  <div class="qty"><button data-m="${i}" aria-label="Decrease">−</button>${bn(cart[i])}<button data-p="${i}" aria-label="Increase">+</button></div></div>`}).join("")}</div>
  <div class="df">
-  <div class="tot"><span>মোট</span><span>${tk(total)}</span></div>
-  <input id="nm" placeholder="আপনার নাম" autocomplete="name">
-  <input id="ph" type="tel" placeholder="মোবাইল নম্বর" autocomplete="tel">
-  <textarea id="ad" rows="2" placeholder="সম্পূর্ণ ঠিকানা" autocomplete="street-address"></textarea>
-  <button class="buy" id="buy">অর্ডার করুন (ক্যাশ অন ডেলিভারি)</button></div>`;
+  <div class="tot"><span>Total</span><span>${tk(total)}</span></div>
+  <input id="nm" placeholder="Your name" autocomplete="name">
+  <input id="ph" type="tel" placeholder="Mobile number" autocomplete="tel">
+  <textarea id="ad" rows="2" placeholder="Full address" autocomplete="street-address"></textarea>
+  <button class="buy" id="buy">Place Order (Cash on Delivery)</button></div>`;
 }
 function toggle(v){open=v;if(v&&done){done=false;}$("drawer").classList.toggle("on",v);$("shade").classList.toggle("on",v);if(v)renderCart()}
 
 document.addEventListener("click",e=>{
  const t=e.target;
  if(t.dataset.c){cat=t.dataset.c;renderCats();renderGrid()}
- if(t.dataset.a){const id=t.dataset.a;cart[id]=(cart[id]||0)+1;renderCart();t.textContent="যোগ হয়েছে ✓";setTimeout(()=>t.textContent="কার্টে যোগ করুন",900)}
+ if(t.dataset.a){const id=t.dataset.a;cart[id]=(cart[id]||0)+1;renderCart();t.textContent="Added ✓";setTimeout(()=>t.textContent="Add to Cart",900)}
  if(t.dataset.p){cart[t.dataset.p]++;renderCart()}
  if(t.dataset.m){if(--cart[t.dataset.m]<1)delete cart[t.dataset.m];renderCart()}
  if(t.id==="buy"){
   const nm=$("nm").value.trim(),ph=$("ph").value.trim(),ad=$("ad").value.trim();
-  if(!nm||!/^01\d{9}$/.test(ph.replace(/[\s-]/g,""))||!ad){alert("নাম, সঠিক মোবাইল নম্বর (১১ সংখ্যা) ও ঠিকানা দিন");return}
+  if(!nm||!/^01\d{9}$/.test(ph.replace(/[\s-]/g,""))||!ad){alert("Please enter your name, a valid 11-digit mobile number and address");return}
   // এখানে অর্ডার আপনার ইমেইল/হোয়াটসঅ্যাপ/ব্যাকএন্ডে পাঠানোর কোড বসাতে হবে
   cart={};done=true;renderCart()}
 });
 $("open").onclick=()=>toggle(true);$("close").onclick=()=>toggle(false);$("shade").onclick=()=>toggle(false);
 $("q").oninput=e=>{term=e.target.value.trim();renderGrid()};
-const SIZES={"শার্ট":["M","L","XL","XXL"],"টি-শার্ট":["M","L","XL","XXL"],"প্যান্ট":["30","32","34","36"],"জুতা":["40","41","42","43","44"]};
+const SIZES={"Shirts":["M","L","XL","XXL"],"T-Shirts":["M","L","XL","XXL"],"Pants":["30","32","34","36"],"Shoes":["40","41","42","43","44"]};
 const PAYNUM="01XXXXXXXXX"; // নিজের বিকাশ/নগদ নম্বর এখানে বসান
-const PAYS={cod:"ক্যাশ অন ডেলিভারি",bkash:"বিকাশ",nagad:"নগদ"};
+const PAYS={cod:"Cash on Delivery",bkash:"bKash",nagad:"Nagad"};
 let det=null;
 function payNote(){
  const k=det.pay;
- $("pn").innerHTML=k==="cod"?`<div class="note">পণ্য হাতে পেয়ে টাকা দিন।</div>`:`<div class="note">${PAYS[k]} নম্বরে (সেন্ড মানি) ${tk(det.p.price)} পাঠান: <b>${bn(PAYNUM)}</b></div><input id="tx" placeholder="ট্রানজেকশন আইডি">`;
+ $("pn").innerHTML=k==="cod"?`<div class="note">Pay in cash when you receive your order.</div>`:`<div class="note">Send ${tk(det.p.price)} to this ${PAYS[k]} number (Send Money): <b>${bn(PAYNUM)}</b></div><input id="tx" placeholder="Transaction ID">`;
 }
 function showSheet(id){
  const p=PRODUCTS.find(x=>x.id==id);det={p,size:"",pay:"cod"};
  const im=p.imgs||[];
  const sh=$("sheet");sh.hidden=false;document.body.style.overflow="hidden";sh.scrollTop=0;
- sh.innerHTML=`<div class="sh"><div class="sbar"><button id="sx">← ফিরে যান</button></div>
+ sh.innerHTML=`<div class="sh"><div class="sbar"><button id="sx">← Back</button></div>
  <div class="gal">${[0,1,2].map(i=>`<div class="g" style="background-color:${p.c};${im[i]?`background-image:url('${im[i]}')`:`filter:brightness(${[1,.94,1.05][i]})`}">${im[i]?"":p.e}</div>`).join("")}</div>
  <h2>${p.name}</h2>
  <div style="margin-top:2px"><span class="price" style="font-size:20px">${tk(p.price)}</span>${p.old?`<span class="old">${tk(p.old)}</span>`:""}</div>
- <span class="l">সাইজ</span><div class="chips">${SIZES[p.cat].map(s=>`<button aria-pressed="false" data-sz="${s}">${bn(s)}</button>`).join("")}</div>
- <span class="l">ডেলিভারির ঠিকানা</span>
- <input id="sn" placeholder="আপনার নাম" autocomplete="name">
- <input id="sp" type="tel" placeholder="মোবাইল নম্বর" autocomplete="tel">
- <div class="two"><input id="sd" placeholder="জেলা"><input id="su" placeholder="উপজেলা"></div>
- <textarea id="sa" rows="2" placeholder="গ্রাম/মহল্লা, রোড, বাড়ি নম্বর"></textarea>
- <span class="l">পেমেন্ট পদ্ধতি</span>
+ <span class="l">Size</span><div class="chips">${SIZES[p.cat].map(s=>`<button aria-pressed="false" data-sz="${s}">${bn(s)}</button>`).join("")}</div>
+ <span class="l">Delivery address</span>
+ <input id="sn" placeholder="Your name" autocomplete="name">
+ <input id="sp" type="tel" placeholder="Mobile number" autocomplete="tel">
+ <div class="two"><input id="sd" placeholder="District"><input id="su" placeholder="Upazila / Thana"></div>
+ <textarea id="sa" rows="2" placeholder="Area, road, house number"></textarea>
+ <span class="l">Payment method</span>
  <div class="chips" id="pm">${Object.keys(PAYS).map(k=>`<button aria-pressed="${k==="cod"}" data-pay="${k}">${PAYS[k]}</button>`).join("")}</div>
  <div id="pn" style="margin-top:10px"></div>
- <button class="buy" id="sbuy">অর্ডার নিশ্চিত করুন</button></div>`;
+ <button class="buy" id="sbuy">Confirm Order</button></div>`;
  payNote();
 }
 function hideSheet(){$("sheet").hidden=true;document.body.style.overflow=""}
@@ -186,11 +186,11 @@ document.addEventListener("click",e=>{
  if(t.dataset.pay){det.pay=t.dataset.pay;$("pm").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===t));payNote()}
  if(t.id==="sbuy"){
   const v=id=>$(id).value.trim();
-  if(!det.size){alert("সাইজ বাছাই করুন");return}
-  if(!v("sn")||!/^01\d{9}$/.test(v("sp").replace(/[\s-]/g,""))||!v("sd")||!v("su")||!v("sa")){alert("নাম, সঠিক মোবাইল নম্বর (১১ সংখ্যা), জেলা, উপজেলা ও ঠিকানা দিন");return}
-  if(det.pay!=="cod"&&!v("tx")){alert("ট্রানজেকশন আইডি দিন");return}
+  if(!det.size){alert("Please select a size");return}
+  if(!v("sn")||!/^01\d{9}$/.test(v("sp").replace(/[\s-]/g,""))||!v("sd")||!v("su")||!v("sa")){alert("Please enter your name, a valid 11-digit mobile number, district, upazila and address");return}
+  if(det.pay!=="cod"&&!v("tx")){alert("Please enter the transaction ID");return}
   // এখানে অর্ডারের তথ্য (det, নাম, ঠিকানা ইত্যাদি) আপনার ইমেইল/হোয়াটসঅ্যাপ/ব্যাকএন্ডে পাঠানোর কোড বসাতে হবে
-  $("sheet").innerHTML=`<div class="sh"><div class="msg"><h2>অর্ডার গ্রহণ করা হয়েছে</h2><p style="margin-top:8px">${det.p.name}, সাইজ ${bn(det.size)}<br>${PAYS[det.pay]} · ${tk(det.p.price)}</p><p style="color:var(--mute);margin-top:8px">আমরা শীঘ্রই ফোনে কনফার্ম করব।</p><button class="buy" id="sx">কেনাকাটা চালিয়ে যান</button></div></div>`}
+  $("sheet").innerHTML=`<div class="sh"><div class="msg"><h2>Order received</h2><p style="margin-top:8px">${det.p.name}, Size ${det.size}<br>${PAYS[det.pay]} · ${tk(det.p.price)}</p><p style="color:var(--mute);margin-top:8px">We will call you shortly to confirm.</p><button class="buy" id="sx">Continue Shopping</button></div></div>`}
 });
 renderCats();renderGrid();renderCart();
 </script>
