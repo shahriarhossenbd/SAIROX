@@ -86,12 +86,13 @@ input,textarea{font:inherit}
 .btns{display:grid;gap:8px;margin-top:18px}
 .note{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:8px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sh .grid{grid-template-columns:repeat(2,1fr)}
 @media(prefers-reduced-motion:reduce){.drawer{transition:none}.sl.on{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="top">
-<div class="strip"><span>Cash on delivery across Bangladesh</span><a href="https://wa.me/8801628195295" target="_blank" rel="noopener">WhatsApp: 01628195295</a></div>
+
 <header>
 <div class="bar">
 <button id="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -192,8 +193,8 @@ function showSheet(id){
  <h2>${p.name}</h2><span class="stock">In Stock</span>
  <div><span class="price" style="font-size:20px">${tk(p.price)}</span>${p.old?`<span class="old">${tk(p.old)}</span>`:""}</div>
  <span class="l">Select Size</span><div class="chips">${SIZES[p.cat].map(z=>`<button aria-pressed="false" data-sz="${z}">${z}</button>`).join("")}</div>
- <div class="btns"><button class="buy dark" id="sadd">Add to Cart</button><button class="buy" id="sbn">Buy Now</button></div>
- <div id="ord" hidden>
+ <div class="btns"><button class="buy dark" id="sadd">Add to Cart</button></div>
+ <div id="ord">
  <span class="l">Delivery address</span>
  <input id="sn" placeholder="Your name" autocomplete="name"><input id="sp" type="tel" placeholder="Mobile number" autocomplete="tel">
  <div class="two"><input id="sd" placeholder="District"><input id="su" placeholder="Upazila / Thana"></div>
@@ -201,7 +202,8 @@ function showSheet(id){
  <span class="l">Payment method</span>
  <div class="chips" id="pm">${Object.keys(PAYS).map(k=>`<button aria-pressed="${k==="cod"}" data-pay="${k}">${PAYI[k]}${PAYS[k]}</button>`).join("")}</div>
  <div id="pn" style="margin-top:10px"></div>
- <button class="buy" id="sbuy">Confirm Order</button></div></div>`;payNote()}
+ <button class="buy" id="sbuy">Buy Now</button></div>
+ <span class="l">Related products</span><div class="grid">${PRODUCTS.filter(r=>r.cat===p.cat&&r.id!==p.id).map(r=>`<article class="p" data-b="${r.id}"><div class="img" style="background-image:url('${IMG[r.i]}')">${r.old?`<span class="bd">${Math.round((1-r.price/r.old)*100)}% off</span>`:""}</div><div class="info"><div class="name">${r.name}</div><div><span class="price">${tk(r.price)}</span>${r.old?`<span class="old">${tk(r.old)}</span>`:""}</div></div></article>`).join("")}</div></div>`;payNote()}
 function hideSheet(){$("sheet").hidden=true;$("login").hidden=true;document.body.style.overflow=""}
 function showLogin(){closeAll();const s=$("login");s.hidden=false;document.body.style.overflow="hidden";
  s.innerHTML=`<div class="sh"><div class="sb2"><button id="sx">← Back</button></div><h2>Login to Profile</h2><p style="color:var(--mute);margin:4px 0 14px">Sign in with phone</p>
@@ -222,6 +224,7 @@ document.addEventListener("click",e=>{
   const k=det.p.id+"|"+det.size;cart[k]=(cart[k]||0)+1;done=false;renderCart();t.textContent="Added ✓";setTimeout(()=>t.textContent="Add to Cart",1000)}
  else if(q("#sbn")){if(!det.size){alert("Please select a size");return}$("ord").hidden=false;$("ord").scrollIntoView()}
  else if(q("#sbuy")){
+  if(!det.size){alert("Please select a size");return}
   const v=id=>$(id).value.trim();
   if(!v("sn")||!/^01\d{9}$/.test(v("sp").replace(/[\s-]/g,""))||!v("sd")||!v("su")||!v("sa")){alert("Please enter your name, a valid 11-digit mobile number, district, upazila and address");return}
   if(det.pay!=="cod"&&!v("tx")){alert("Please enter the transaction ID");return}
